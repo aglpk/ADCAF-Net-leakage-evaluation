@@ -1,0 +1,12 @@
+torch>=2.0
+timm>=0.9
+numpy
+pandas
+scipy
+scikit-learn
+opencv-python
+h5py
+matplotlib
+requests
+umap-learn
+tabulate
