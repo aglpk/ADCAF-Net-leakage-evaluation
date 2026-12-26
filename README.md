@@ -16,7 +16,7 @@ This repository contains:
 | ADCAF-Net | 91.70 ± 0.82 | 93.61 |
 | ConvNeXtV2 with mask-supervised TAD | 92.92 ± 0.27 | 94.59 |
 
-The same ADCAF-Net code reaches 98.69% on a random slice split and 95.06% on the official testing folder (Table 5 of the paper). The mask-supervised decoder localizes tumors on held-out patients with a pointing-game hit rate of 0.577 and Dice 0.529; for comparison, Eigen-CAM reaches 0.300 and 0.267.
+The same ADCAF-Net code reaches 98.69% on a random slice split and 95.06% on the official testing folder (Table 5 of the paper). The mask-supervised decoder localizes tumors on held-out patients with a pointing-game hit rate of 0.556 ± 0.020 and Dice 0.521 ± 0.017 (five seeds). For comparison, Eigen-CAM reaches 0.300 and 0.267 (seed 0), and the same decoder trained without masks reaches only 0.057 and 0.063.
 
 ## Repository structure
 
@@ -25,6 +25,7 @@ notebooks/
   1_first_run_audit_split_initial_recipe.ipynb   leakage audit, patient recovery, split, initial recipe
   2_second_run_final_recipe_seeds_0-2.ipynb      final training recipe, seeds 0-2
   3_final_run_seeds_3-4_crop_audit.ipynb         seeds 3-4, decoder control, crop audit, all tables and figures
+  4_additional_experiments_lambda2_localization_weights.ipynb   lambda_2 = 0 (5 seeds), localization of all decoders, model weights
 code/
   adcaf2.py                                      complete script used by notebooks 2 and 3
 results/
@@ -51,6 +52,7 @@ The experiments were run on Kaggle with two NVIDIA Tesla T4 GPUs.
 1. **Notebook 1.** Add the dataset as input and run with `QUICK = False` (about 9 h). This creates `split_manifest.csv` and the transferred tumor masks.
 2. **Notebook 2.** Add the dataset and the output of notebook 1 as inputs, then run (seeds 0–2).
 3. **Notebook 3.** Add the dataset and the output of notebook 2 as inputs, then run (seeds 3–4 and the report). It writes `adcaf_final_results.zip` with all tables, figures, logs, and per-image predictions.
+4. **Notebook 4.** Add the dataset and the output of notebook 3 as inputs, then run (about 2 h). It trains ADCAF-Net with λ2 = 0, measures localization for every decoder variant over five seeds, and writes `adcaf_extra_results.zip` and `adcaf_model_weights.zip`.
 
 If a Kaggle session reaches its time limit, attach the notebook's own output as an input and run it again. Finished models are skipped.
 
@@ -77,6 +79,7 @@ The script's report uses internal table numbers. They map to the paper as follow
 | Table 16d (shortcut tests) | Table 12 |
 | `fig2_3_curves.png`, `fig5_confusion.png`, `fig6_roc_pr.png` | Figs. 2, 3, 4 |
 | `fig8_9_gates.png`, `fig_maps_best_worst.png`, `fig16_embedding.png` | Figs. 5, 6, 7 |
+| Notebook 4: `lambda2_accuracy.csv`, `localization_all_decoders.csv` | Section 5.5; Table 10 (five-seed rows) |
 
 ## Full results archive
 
