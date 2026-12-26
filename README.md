@@ -83,8 +83,7 @@ The script's report uses internal table numbers. They map to the paper as follow
 
 ## Full results archive
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25568032.svg)](https://doi.org/10.5281/zenodo.25568032)
-
+[![DOI](https://doi.org/10.5281/zenodo.25648842)]
 
 The complete results are archived on Zenodo: https://doi.org/10.5281/zenodo.25568032. The archive contains the split manifest with image IDs, copy groups, recovered patient IDs and source labels; the configuration; all logs; per-image predictions for every model and seed; and all tables and figures.
 
